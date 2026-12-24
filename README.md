@@ -132,3 +132,21 @@ Desde la UI, en Admin > Variables:
 
 `validar_calidad` frena el pipeline antes de cargar si encuentra nulos en las claves, filas
 duplicadas por clave o cotizaciones negativas. Si falla, nada llega a Redshift.
+
+## Extras implementados
+
+| Extra | Dónde está |
+|---|---|
+| Tabla SCD2 | `dim_variable`, mantenida por `sql/02_dim_variable_scd2.sql` |
+| Esquema estrella | `fact_cotizacion` y `fact_variable` con `dim_moneda`, `dim_variable` y `dim_fecha` (`sql/01_tablas.sql`, `sql/03_modelo.sql`) |
+| ELT en capas | Tablas `raw_*` con el dato crudo y, después, el modelo armado con SQL en el warehouse |
+| Múltiples fuentes | API de Estadísticas Cambiarias y API de Estadísticas Monetarias, unidas en `mart_dolar_diario` |
+| Data marts | Vistas `mart_dolar_diario` y `mart_ultima_cotizacion` (`sql/04_marts.sql`) |
+| Checks de calidad propios | `src/bcra/quality.py`: nulos, duplicados y negativos; la tarea `validar_calidad` frena el DAG |
+| Airflow Variables | `bcra_variables` y `bcra_dias_hacia_atras`, leídas en `dags/bcra_diario.py` |
+| Múltiples PRs | Un Pull Request por etapa, cada uno con descripción y CI en verde |
+| Docstrings | En todos los módulos y funciones; el CI los exige con las reglas `D` de ruff (`pyproject.toml`) |
+| Makefile | `make up`, `make down`, `make run`, `make test`, `make lint` |
+| Linting en CI | `ruff check .` en `.github/workflows/ci.yml` |
+| Decorators | `reintentar` en `src/bcra/api.py`: reintenta las llamadas a la API con espera creciente |
+| Secret scanning | gitleaks en cada Pull Request (`.github/workflows/ci.yml`) |
