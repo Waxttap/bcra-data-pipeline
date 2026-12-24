@@ -5,7 +5,7 @@ y las principales variables monetarias (reservas, dólar mayorista y minorista, 
 monetaria, inflación), las guarda en Parquet, las carga en Redshift y arma un esquema estrella
 con data marts listos para consultar.
 
-Video de defensa: _(agregar el link)_
+Video de defensa: (https://drive.google.com/drive/u/0/folders/13pw4NhKlmDEwigD27ioR8wIHTktp6Zq4)
 
 ## Arquitectura
 
